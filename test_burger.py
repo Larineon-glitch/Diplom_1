@@ -102,18 +102,17 @@ class TestBurger:
         assert "Булка" in receipt
         assert "100" in receipt or "100.0" in receipt
     
-    # ИСПРАВЛЕНО: тест разбит на атомарные тесты
-    def test_ingredient_count_initial(self, burger):
-        "Тест начального количества ингредиентов (0)"
+    def test_ingredient_count_initial_is_zero(self, burger):
+        "Тест: начальное количество ингредиентов равно 0"
         assert burger.get_ingredient_count() == 0
     
-    def test_ingredient_count_after_add_one(self, burger, mock_ingredient):
-        "Тест количества ингредиентов после добавления одного"
+    def test_ingredient_count_increases_after_adding_one(self, burger, mock_ingredient):
+        "Тест: после добавления одного ингредиента счетчик становится 1"
         burger.add_ingredient(mock_ingredient)
         assert burger.get_ingredient_count() == 1
     
-    def test_ingredient_count_after_add_two(self, burger, mock_ingredient):
-        "Тест количества ингредиентов после добавления двух"
+    def test_ingredient_count_increases_after_adding_two(self, burger, mock_ingredient):
+        "Тест: после добавления двух ингредиентов счетчик становится 2"
         burger.add_ingredient(mock_ingredient)
         burger.add_ingredient(mock_ingredient)
         assert burger.get_ingredient_count() == 2
